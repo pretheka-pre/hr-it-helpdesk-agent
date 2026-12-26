@@ -1,6 +1,8 @@
 # AcmeCorp HR & IT Helpdesk Agent
 
-An agentic HR/IT helpdesk built with **LangGraph**, **ChromaDB RAG**, **PostgreSQL via MCP (FastMCP)**, **shared text + voice Guardrails**, **Voice (Gemini STT + free Microsoft Edge Neural TTS)**, and an optional **Monday.com / Postgres ticket creation tool**.
+> **Demo Video (Loom):** [Watch the walkthrough (<5 min)](https://www.loom.com/share/8dbbf666923a4c36a362896aabd61341)
+
+An agentic HR/IT helpdesk built with **LangGraph**, **ChromaDB RAG**, **PostgreSQL via MCP (`MCPServer`, mcp 2.x)**, **shared text + voice Guardrails**, **Voice (Gemini STT + free Microsoft Edge Neural TTS)**, and an optional **Monday.com / Postgres ticket creation tool**.
 
 ## Architecture
 
@@ -39,7 +41,7 @@ Voice Input (WebM/WAV) ─► Gemini STT (verbatim) ─► Input Guardrail
 ## Features Covered
 
 - **RAG with Sources (`app/rag.py`):** Indexes 5 markdown policy documents (`docs/*.md`) into ChromaDB using `gemini-embedding-001`, split by section heading with `source_file`, `doc_id`, `section`, and cosine similarity citations.
-- **Postgres via MCP (`app/mcp_server.py`, `app/mcp_client.py`):** Real `FastMCP` server communicating over JSON-RPC stdio with PostgreSQL (`psycopg`). Supports employee leave, profile, IT assets, tickets, and department summaries.
+- **Postgres via MCP (`app/mcp_server.py`, `app/mcp_client.py`):** Real `MCPServer` (`mcp` 2.x) communicating over JSON-RPC stdio with PostgreSQL (`psycopg`). Supports employee leave, profile, IT assets, tickets, and department summaries.
 - **Guardrails (`app/guardrails.py`):** Shared by **both text and voice**:
   - *Prompt-injection blocking:* Deterministic fast-path regex rules + LLM security classifier.
   - *Topic restriction:* Refuses non-HR/IT questions (e.g., recipes, sports, trivia).
